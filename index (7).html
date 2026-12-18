@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="index.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <aside class="levo">
+            <div class="category">
+                <label>
+                    <input type="checkbox" id="novi" class="filternovi">
+                    Новые
+                    <input type="checkbox" id="popular" class="filterpopular">
+                    Популярные
+                    <input type="checkbox" id="old" class="filterold">
+                    Старые
+                </label>
+            </div>
+            <div class="num">
+                <h3>Просмотры</h3>
+                <div class="filtr">
+                    <input type="number" id="ot" placeholder="от">
+                    <input type="number" id="ott" placeholder="до">
+                </div>
+            </div>
+        </aside>
+        <main class="pravo">
+            <div class="search">
+                <input type="text" id="inputSearch" placeholder="Поиск видео..">
+            </div>
+            <div id="videoGrid" class="videogrid"></div>
+        </main>
+        <div class="block">
+            <div class="cx">
+                <label class="YouTube" for="videotitle">Название видео</label>
+                <input id="videoName" type="text">
+                <label class="YouTube" for="videoPoster">Ссылка на обложку</label>
+                <input id="videoPoster" type="text" placeholder="https://…">
+                <select id="category">
+                    <option value="new">Новые</option>
+                    <option value="popular">Популярные</option>
+                    <option value="old">Старые</option>
+                </select>
+            </div>
+            <button id="Btn" type="button">Добавить</button>
+        </div>
+    </div>
+    <ul id="cardList" class="cardList"></ul>
+</body>
+
+</html>
