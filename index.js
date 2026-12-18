@@ -149,13 +149,22 @@ ott.addEventListener('input', filterVideos);
 Btn.addEventListener('click', () => {
     const name = videoName.value.trim();
     const poster = videoPoster.value.trim();
+    const views = videoViews.value.trim();
 
-    if (!name || !poster) {
+    if (!name || !poster || !views) {
         return;
     }
 
+    video.push({
+        id: video.length + 1,
+        title: name,
+        prosmotr: views,
+        img: poster,
+    });
+
     videoName.value = '';
     videoPoster.value = '';
+    videoViews.value = '';
     Videos(video);
 });
 Videos(video);

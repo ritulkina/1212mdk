@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Видеокаталог</title>
     <script src="index.js" defer></script>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,12 +14,13 @@
         <aside class="levo">
             <div class="category">
                 <label class="label">
-                    <input type="checkbox" id="novi" class="filternovi">
-                    Новые
-                    <input type="checkbox" id="popular" class="filterpopular">
-                    Популярные
-                    <input type="checkbox" id="old" class="filterold">
-                    Старые
+                    <input type="checkbox" id="novi" class="filternovi"> Новые
+                </label>
+                <label class="label">
+                    <input type="checkbox" id="popular" class="filterpopular"> Популярные
+                </label>
+                <label class="label">
+                    <input type="checkbox" id="old" class="filterold"> Старые
                 </label>
             </div>
             <div class="num">
@@ -29,29 +30,30 @@
                     <input type="number" id="ott" placeholder="до">
                 </div>
             </div>
+            <div class="block">
+                <div class="cx">
+                    <label class="YouTube" for="videoName">Название видео</label>
+                    <input id="videoName" type="text">
+                    <label class="YouTube" for="videoPoster">Ссылка на обложку</label>
+                    <input id="videoPoster" type="text" placeholder="https://..">
+                    <label class="YouTube" for="videoViews">Просмотры (млн)</label>
+                    <input id="videoViews" type="number" placeholder="Например: 15">
+                    <select id="category">
+                        <option value="new">Новые</option>
+                        <option value="popular">Популярные</option>
+                        <option value="old">Старые</option>
+                    </select>
+                </div>
+                <button id="Btn" type="button">Добавить</button>
+            </div>
         </aside>
         <main class="pravo">
             <div class="search">
                 <input type="text" id="inputSearch" placeholder="Поиск видео..">
             </div>
-            <div id="videoGrid" class="videogrid"></div>
+            <div id="videoGrid"></div>
         </main>
-        <div class="block">
-            <div class="cx">
-                <label class="YouTube" for="videotitle">Название видео</label>
-                <input id="videoName" type="text">
-                <label class="YouTube" for="videoPoster">Ссылка на обложку</label>
-                <input id="videoPoster" type="text" placeholder="https://…">
-                <select id="category">
-                    <option value="new">Новые</option>
-                    <option value="popular">Популярные</option>
-                    <option value="old">Старые</option>
-                </select>
-            </div>
-            <button id="Btn" type="button">Добавить</button>
-        </div>
     </div>
-    <ul id="cardList" class="cardList"></ul>
 </body>
 
 </html>
