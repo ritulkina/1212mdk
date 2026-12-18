@@ -2,37 +2,37 @@ const video = [
     {
         id: 1,
         title: 'Угадай Настоящего Музыканта! Взрослые Угадывают MADK1D (Сатир, Янчик, Эмир, Сабина, Кокошка, Карен)',
-        prosmotr: '22 842 362',
+        prosmotr: '22',
         img: 'madkid.jpg',
     },
     {
         id: 2,
         title: 'Угадай Блогера! Взрослые Угадывают Мамикса! (Сатир, Эмир Кашоков, SQWOZ BAB, Кореш, ФрамеТамер и др)',
-        prosmotr: '11 833 355', 
+        prosmotr: '11', 
         img: 'bloger.jpg',
     },
     {
         id: 3,
         title: 'Угадай Настоящего Экстрасенса! Взрослые Угадывают (Сатир, Хазяева, DK, Sqwoz Bab, Кокошка, Данон)',
-        prosmotr: '14 638 580',
+        prosmotr: '14',
         img: 'extrasens.jpg',
     },
     {
         id: 4,
         title: 'Угадай Комика ! Взрослые Угадывают Сергея Орлова (Сатир, BigRussianBoss, Кукояка, Шакулин, SqwozBab)',
-        prosmotr: '10 410 534',
+        prosmotr: '10',
         img: 'komik.jpg',
     },
     {
         id: 6,
         title: 'Угадай Долларового Миллионера! Взрослые угадывают Бустера (Сатир, Кореш, Ростик, Сквозьбаб, Кокошка)',
-        prosmotr: '15 798 784',
+        prosmotr: '15',
         img: 'milioner.jpg',
     },
     {
         id: 7,
         title: 'Угадай Настоящего Рэпера, но Наоборот! Взрослые угадывают Toxi$ (Сатир, Хазяева, Кокошка, Дилблин)',
-        prosmotr: '16 361 626',
+        prosmotr: '16',
         img: 'reper.jpg',
     },
 ]
@@ -51,26 +51,40 @@ const videoPoster = document.getElementById('videoPoster')
 const category = document.getElementById('category')
 
 
-function categorysList(){
-    cardList.innerHTML = ""
+function Videos(list) {
+    videoGrid.innerHTML = '';
 
-    video.forEach((video) => {
-        const item = document.createElement('li');
-        item.className = "videoitem"
+    list.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'videogrid';
 
         const poster = document.createElement('img');
-        poster.src = video.img;
+        poster.src = item.img;
         poster.alt = '';
-        poster.width = 64;
 
-        const title = document.createElement('span');
-        title.textContent = video.title;
+        const info = document.createElement('div');
+        info.className = 'videoinfo';
 
-        const prosmotr = document.createElement('span');
-        prosmotr.textContent = video.prosmotr;
+        const title = document.createElement('div');
+        title.className = 'videotitle';
+        title.textContent = item.title;
 
-        item.append(poster, title, prosmotr)
-        cardList.append(item)
-    })
+        const views = document.createElement('div');
+        views.className = 'videoviews';
+        views.textContent = item.prosmotr + ' млн просмотров';
+
+        const deleted = document.createElement('button');
+        deleted.textContent = 'Удалить';
+        deleted.type = 'button';
+
+        deleted.addEventListener('click', () => {
+            video.splice(index, 1);
+            renderVideos(video);
+        });
+
+        info.append(title, views, deleted);
+        card.append(poster, info);
+        videoGrid.append(card);
+    });
 }
 categorysList()
